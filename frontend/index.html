@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OracleBond — Bonded AI Resolution for Prediction Markets</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0a1220;color:#eaf2ff}
+header{padding:48px 20px 24px;text-align:center}h1{font-size:44px;margin:0}h1 span{color:#40c8a0}
+.tag{color:#a9c4e8;max-width:720px;margin:14px auto;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:20px}.card{background:#12203a;border:1px solid #1f3a63;border-radius:14px;padding:20px;margin:16px 0}
+.meta{font-size:13px;color:#a9c4e8;word-break:break-all}a{color:#8fc2ff}button{background:#40c8a0;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:#a9c4e8;padding:32px;font-size:13px}</style></head><body>
+<header><h1>Oracle<span>Bond</span></h1>
+<p class="tag">Bonded AI resolution for prediction markets on GenLayer. Criteria and sources are fixed on-chain before betting. Outcomes are proposed under a dispute bond, challengeable with a matching bond, and settled by validator AI adjudication — the loser's bond is slashed, winners claim pro-rata.</p></header>
+<main><div class="card" id="live"><p class="meta">Loading on-chain market data…</p></div>
+<p style="text-align:center"><button onclick="loadLive()">Refresh from chain</button></p></main>
+<footer>Contract <span id="addr" class="meta"></span> · <a id="studio" target="_blank" rel="noopener">GenLayer Studio</a> · <a id="explorer" target="_blank" rel="noopener">Explorer</a></footer>
+<script type="module">
+const CONTRACT = "0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248";
+const fmt = (wei) => (Number(BigInt(wei)) / 1e18).toFixed(4) + " GEN";
+addr.textContent = CONTRACT;
+studio.href = "https://studio.genlayer.com/?import-contract=" + CONTRACT;
+explorer.href = "https://explorer-studio.genlayer.com/address/" + CONTRACT;
+window.loadLive = async function () {
+  const el = document.getElementById("live");
+  try {
+    const { createClient } = await import("https://esm.sh/genlayer-js@2.2.0");
+    const { studionet } = await import("https://esm.sh/genlayer-js@2.2.0/chains");
+    const client = createClient({ chain: studionet });
+    const stats = await client.readContract({ address: CONTRACT, functionName: "get_stats", args: [] });
+    const markets = await client.readContract({ address: CONTRACT, functionName: "list_markets", args: [] });
+    let html = "<p><b>" + stats.total_markets + "</b> markets · <b>" + stats.markets_resolved + "</b> resolved · <b>" + fmt(stats.total_pool_paid_wei) + "</b> pool paid (test)</p>";
+    for (const id of Object.keys(markets)) {
+      const m = await client.readContract({ address: CONTRACT, functionName: "get_market", args: [Number(id)] });
+      html += "<hr><p><b>Market #" + id + " — " + m.question + "</b></p><p class='meta'>Status " + m.status + " · Pool YES " + fmt(m.pool_yes_wei) + " / NO " + fmt(m.pool_no_wei) + " · Outcome <b>" + (m.outcome || "pending") + "</b> · Confidence " + m.confidence + "</p><p class='meta'>" + (m.reasoning || "") + "</p>";
+    }
+    el.innerHTML = html;
+  } catch (e) { el.innerHTML = "<p class='meta'>Could not read chain: " + e.message + "</p>"; }
+};
+loadLive();
+</script></body></html>
