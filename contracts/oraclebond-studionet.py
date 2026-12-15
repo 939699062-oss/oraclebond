@@ -161,8 +161,15 @@ class OracleBond(gl.Contract):
 
     # ---------- helpers ----------
 
+    @staticmethod
+    def _norm(address: str) -> str:
+        """Canonical address identity: stripped, lowercase. Every party
+        identity, authorization check, and reputation key goes through
+        this, so mixed-case and lowercase spellings are one address."""
+        return str(address).strip().lower()
+
     def _sender(self) -> str:
-        return str(gl.message.sender_address)
+        return self._norm(str(gl.message.sender_address))
 
     def _require_market(self, market_id: u256):
         if market_id not in self.mk_question:
@@ -173,7 +180,7 @@ class OracleBond(gl.Contract):
             _Recipient(Address(to_address)).emit_transfer(value=amount)
 
     def _pos_key(self, market_id: u256, address: str) -> str:
-        return str(market_id) + ":" + address.lower()
+        return str(market_id) + ":" + self._norm(address)
 
     def _pool(self, market_id: u256) -> u256:
         return self.mk_pool_yes[market_id] + self.mk_pool_no[market_id]
@@ -183,6 +190,7 @@ class OracleBond(gl.Contract):
         return bond if bond > u256(0) else u256(1)
 
     def _bump(self, table, address: str):
+        address = self._norm(address)
         table[address] = table.get(address, u256(0)) + 1
 
     # ---------- write methods ----------
@@ -505,6 +513,7 @@ class OracleBond(gl.Contract):
         self.total_pool_paid += payout
         if payout > yes_stake + no_stake:
             self._bump(self.rep_bets_won, bettor)
+        bettor = self._norm(bettor)
         self.rep_total_won[bettor] = (
             self.rep_total_won.get(bettor, u256(0)) + payout
         )
@@ -561,6 +570,7 @@ class OracleBond(gl.Contract):
 
     @gl.public.view
     def get_reputation(self, address: str) -> dict:
+        address = self._norm(address)
         return {
             "markets_created": self.rep_markets_created.get(address, u256(0)),
             "bets_placed": self.rep_bets_placed.get(address, u256(0)),

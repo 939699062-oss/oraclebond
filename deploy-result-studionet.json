@@ -2,10 +2,10 @@
   "network": "studionet",
   "chain_id": 61999,
   "creator": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
-  "bettor": "0xF46d1518632c799B5b931256b47AfC168DDD41B3",
+  "bettor": "0xD28150c4663af9A352FDC9254531f9e0E5f89bB3",
   "schema_checked_at": "2026-12-14T12:48:25.980Z",
-  "deploy_tx_hash": "0x4cbac8e7a4c89bbdb65b3be0ae324e796613bba0d2c63b06748cf4b0a6d77e0c",
-  "contract_address": "0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248",
+  "deploy_tx_hash": "0x52686a539b297dee3e7096c745f80b8ee82c84ecb25e1071d8469d4324d8d2da",
+  "contract_address": "0x15275B28516E784093E2675CC2ad11d0FFf80AE8",
   "deploy_success": true,
   "bettor_balance_before_wei": "100000000000000000",
   "tx_hashes": {

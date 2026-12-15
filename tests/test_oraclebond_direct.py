@@ -161,11 +161,21 @@ def t_consensus_and_range():
     gl.nondet.prompt_results = [{"decision": "maybe", "confidence": 50}]
     expect_raises(lambda: c.adjudicate(mid), "unknown decision")
 
+
+def t_mixed_case_sender_reputation_not_split():
+    c, mid = fresh()
+    mixed = "0xAbCdEf0123456789AbCdEf0123456789AbCdEf01"
+    bet(c, mid, mixed, "yes", 100_000)
+    for spelling in (mixed, mixed.lower()):
+        assert int(c.get_reputation(spelling)["bets_placed"]) == 1, spelling
+    assert int(c.get_reputation(CREATOR.lower())["markets_created"]) == 1
+    assert int(c.get_position(mid, mixed.lower())["yes_stake_wei"]) == 100_000
+
 for name, fn in [("create_validation", t_create_validation), ("betting_pool", t_betting_pool),
                  ("roles_states", t_roles_and_states), ("bond_requirement", t_bond_requirement),
                  ("proposer_wins", t_challenge_proposer_wins), ("proposer_loses", t_challenge_proposer_loses),
                  ("unchallenged_finalize", t_unchallenged_finalize), ("invalid_cancel", t_invalid_refund_and_cancel),
-                 ("prorata_split", t_prorata_split), ("consensus_range", t_consensus_and_range)]:
+                 ("prorata_split", t_prorata_split), ("consensus_range", t_consensus_and_range), ("mixed_case_sender", t_mixed_case_sender_reputation_not_split)]:
     check(name, fn)
-print(f"\n{len(PASSED)}/10 passed")
+print(f"\n{len(PASSED)}/11 passed")
 sys.exit(1 if FAILED else 0)

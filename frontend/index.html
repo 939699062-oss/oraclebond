@@ -13,7 +13,7 @@ footer{text-align:center;color:#a9c4e8;padding:32px;font-size:13px}</style></hea
 <p style="text-align:center"><button onclick="loadLive()">Refresh from chain</button></p></main>
 <footer>Contract <span id="addr" class="meta"></span> · <a id="studio" target="_blank" rel="noopener">GenLayer Studio</a> · <a id="explorer" target="_blank" rel="noopener">Explorer</a></footer>
 <script type="module">
-const CONTRACT = "0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248";
+const CONTRACT = "0x15275B28516E784093E2675CC2ad11d0FFf80AE8";
 const fmt = (wei) => (Number(BigInt(wei)) / 1e18).toFixed(4) + " GEN";
 addr.textContent = CONTRACT;
 studio.href = "https://studio.genlayer.com/?import-contract=" + CONTRACT;

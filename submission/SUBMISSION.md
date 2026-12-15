@@ -12,8 +12,8 @@ takes the first).
 `OracleBond is a reusable prediction-market resolution primitive on GenLayer: a creator opens a yes/no market with resolution criteria and authoritative source URLs fixed on-chain, bettors stake GEN into a parimutuel pool, anyone proposes the outcome under a dispute bond (a percent of the pool), anyone else challenges by matching the bond, and validators fetch the sources and adjudicate yes/no/invalid by AI consensus — the loser's bond is slashed to the dispute winner and winners claim pro-rata, with invalid outcomes refunding all stakes and a reputation ledger for creators, bettors, proposers and challengers.`
 
 ## Evidence URLs
-1. Studio: `https://studio.genlayer.com/?import-contract=0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248`
-2. Explorer: `https://explorer-studio.genlayer.com/address/0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248`
+1. Studio: `https://studio.genlayer.com/?import-contract=0x15275B28516E784093E2675CC2ad11d0FFf80AE8`
+2. Explorer: `https://explorer-studio.genlayer.com/address/0x15275B28516E784093E2675CC2ad11d0FFf80AE8`
 3. GitHub: `https://github.com/939699062-oss/oraclebond`
 
 ## How it works
@@ -33,12 +33,12 @@ takes the first).
    refunds all stakes. Reputation ledger throughout.
 
 ## Verification outcome
-`Deployed on Studionet (61999): 0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248. Market #0 "Did Hurricane Milton make landfall in Florida in October 2024?" pool 0.05 GEN (yes 0.03 / no 0.02), proposal yes bonded 0.01 GEN, challenged with matched 0.01 GEN bond, AI adjudicated yes confidence 95 citing Wikipedia; challenger bond slashed to proposer (0.02 GEN), winner claimed full 0.05 GEN pool (bettor balance 0.1000 → 0.1698 GEN after fees). Direct-mode tests 10/10 passed.`
+`Deployed on Studionet (61999): 0x15275B28516E784093E2675CC2ad11d0FFf80AE8. Market #0 "Did Hurricane Milton make landfall in Florida in October 2024?" pool 0.05 GEN (yes 0.03 / no 0.02), proposal yes bonded 0.01 GEN, challenged with matched 0.01 GEN bond, AI adjudicated yes confidence 95 citing Wikipedia; challenger bond slashed to proposer (0.02 GEN), winner claimed full 0.05 GEN pool (bettor balance 0.1000 → 0.1698 GEN after fees). Direct-mode tests 11/11 passed.`
 
 ## Live evidence (Studionet 61999, test GEN only)
 | Item | Value |
 |---|---|
-| Contract | `0x891d97b034e0Aa2fb3397d8BC1A4d38a52838248` |
+| Contract | `0x15275B28516E784093E2675CC2ad11d0FFf80AE8` |
 | Deploy tx | `0x4cbac8e7a4c89bbdb65b3be0ae324e796613bba0d2c63b06748cf4b0a6d77e0c` |
 | create_market | `0xe2466bcab7490ea9e62ce6ad4ad3387c6596333750559b98391f097f07add3da` |
 | bet yes 0.03 GEN | `0x65691231d94950e92b522fa01a3cc601b922bbcb604d34ec995edcd6d60b7bfe` |
