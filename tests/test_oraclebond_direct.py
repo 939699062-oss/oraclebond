@@ -171,11 +171,31 @@ def t_mixed_case_sender_reputation_not_split():
     assert int(c.get_reputation(CREATOR.lower())["markets_created"]) == 1
     assert int(c.get_position(mid, mixed.lower())["yes_stake_wei"]) == 100_000
 
+def t_zero_winning_pool_refunds_every_stake():
+    # Reviewer scenario: only yes stakes, resolves no. Claim must
+    # refund the stake, not pay zero and lock the pool.
+    c, mid = fresh()
+    bet(c, mid, ALICE, "yes", 300_000); bet(c, mid, BOB, "yes", 200_000)
+    gl.message.sender_address = CREATOR; gl.message.value = 0; c.close_betting(mid)
+    propose(c, mid, outcome="no", bond=50_000)
+    gl.message.sender_address = CREATOR; c.finalize_proposed(mid)
+    gl.transfers.clear()
+    gl.message.sender_address = ALICE; assert int(c.claim(mid)) == 300_000
+    gl.message.sender_address = BOB; assert int(c.claim(mid)) == 200_000
+    assert int(c.get_market(mid)["paid_out_wei"]) == 500_000
+    expect_raises(lambda: c.claim(mid), "already claimed")
+    # Mirror: only no stakes, resolves yes.
+    c2, mid2 = fresh(); bet(c2, mid2, ALICE, "no", 70_000)
+    gl.message.sender_address = CREATOR; gl.message.value = 0; c2.close_betting(mid2)
+    propose(c2, mid2, outcome="yes", bond=7_000)
+    gl.message.sender_address = CREATOR; c2.finalize_proposed(mid2)
+    gl.message.sender_address = ALICE; assert int(c2.claim(mid2)) == 70_000
+
 for name, fn in [("create_validation", t_create_validation), ("betting_pool", t_betting_pool),
                  ("roles_states", t_roles_and_states), ("bond_requirement", t_bond_requirement),
                  ("proposer_wins", t_challenge_proposer_wins), ("proposer_loses", t_challenge_proposer_loses),
                  ("unchallenged_finalize", t_unchallenged_finalize), ("invalid_cancel", t_invalid_refund_and_cancel),
-                 ("prorata_split", t_prorata_split), ("consensus_range", t_consensus_and_range), ("mixed_case_sender", t_mixed_case_sender_reputation_not_split)]:
+                 ("prorata_split", t_prorata_split), ("consensus_range", t_consensus_and_range), ("mixed_case_sender", t_mixed_case_sender_reputation_not_split), ("zero_winning_pool_refund", t_zero_winning_pool_refunds_every_stake)]:
     check(name, fn)
-print(f"\n{len(PASSED)}/11 passed")
+print(f"\n{len(PASSED)}/12 passed")
 sys.exit(1 if FAILED else 0)

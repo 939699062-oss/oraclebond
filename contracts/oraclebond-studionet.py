@@ -504,7 +504,12 @@ class OracleBond(gl.Contract):
                 if outcome == "yes"
                 else self.mk_pool_no[market_id]
             )
-            if win_stake == u256(0) or win_pool == u256(0):
+            if win_pool == u256(0):
+                # Nobody staked on the resolved side: there are no
+                # winners to pay, so refund every position in full
+                # instead of locking the whole pool.
+                payout = yes_stake + no_stake
+            elif win_stake == u256(0):
                 payout = u256(0)
             else:
                 payout = self._pool(market_id) * win_stake // win_pool

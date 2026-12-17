@@ -1,0 +1,40 @@
+{
+  "contract_address": "0x049CC8a11be7F3CE23dE19874d14DbbDDf7D6CB9",
+  "market_id": 1,
+  "tx_hashes": {
+    "create": "0x4612670f24267170a473058824df3cfb997fe61d3d832802c00812f9a56ca14a",
+    "bet_yes_only": "0xc001da58e825e9b4622a3bfced6baa6695ad6d507da906212a021635ac611167",
+    "close": "0xe3aaf16e723cb0421d1359beea8ff24f4b5af31022343c49cc4eeb77c948a450",
+    "propose_no": "0x5d2496e75fb9902eb3f29cdcbbba5316e9d0c807b3d85ccba8ef1497d14d7b67",
+    "finalize": "0x64986abe9d87a0b4f4520f53b045098565d6ee5912f49b48802110be2c8ecb82",
+    "claim_refund": "0x388975c627ddfe5e99f9a3d9e69d4907ce41b17d38d301d78790c0d3e800f565"
+  },
+  "bettor_balance_before_claim_wei": "109921372000024235",
+  "market": {
+    "bettors": "0x1d6766efb9d389bc4d409b4fd29fae6eaee33891",
+    "bond_percent": 10,
+    "challenger": "",
+    "challenger_bond_wei": 0,
+    "confidence": 100,
+    "creator": "0x98d18249c80b2b928c8961c44d315e1470acbee1",
+    "criteria": "Resolve NO for this refund regression check.",
+    "key_evidence": "",
+    "outcome": "no",
+    "paid_out_wei": "30000000000000000",
+    "pool_no_wei": 0,
+    "pool_yes_wei": "30000000000000000",
+    "proposed_outcome": "no",
+    "proposer": "0x1d6766efb9d389bc4d409b4fd29fae6eaee33891",
+    "proposer_bond_wei": "10000000000000000",
+    "question": "Zero-pool refund check: will this resolve no?",
+    "reasoning": "Unchallenged bonded proposal finalized.",
+    "required_bond_wei": 3000000000000000,
+    "sources": "https://en.wikipedia.org/wiki/Hurricane_Milton",
+    "status": "resolved"
+  },
+  "position": {
+    "claimed": 1,
+    "no_stake_wei": 0,
+    "yes_stake_wei": "30000000000000000"
+  }
+}
